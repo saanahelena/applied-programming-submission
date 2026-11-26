@@ -69,6 +69,10 @@ function App() {
         }
 
         if (!controller.signal.aborted) {
+          const lastPage = Math.max(1, Math.ceil((count ?? 0) / PAGE_SIZE))
+          if (page > lastPage) {
+            setPage(lastPage)
+          }
           setBooks(data ?? [])
           setTotalBooks(count ?? 0)
 

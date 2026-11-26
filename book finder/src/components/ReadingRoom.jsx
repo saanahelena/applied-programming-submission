@@ -12,7 +12,7 @@ export default function ReadingRoom({ savedIds, onSave, onOpen }) {
       try {
         // A small, stable selection of actual records, independent of collection filters.
         const { data, error } = await getSupabaseClient().from('books')
-          .select('id, title, price').in('id', [3, 4, 7, 16]).order('id').limit(4)
+          .select('id, title, price').order('id').limit(4)
           .abortSignal(controller.signal)
         if (!error && !controller.signal.aborted) setSelection(data ?? [])
       } catch { /* An unavailable selection never blocks the main collection. */ }

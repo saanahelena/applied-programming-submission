@@ -47,7 +47,7 @@ If no books appear even though the table has data, check RLS and SELECT permissi
 
 ## Development
 
-Dependencies are already installed. After a fresh checkout, run `npm install` in this folder first.
+Use Node.js 22.12 or newer. After a fresh checkout, run `npm ci` in this folder first.
 
 - `src/App.jsx`: fetches and displays books, loading, and errors.
 - `src/supabaseClient.js`: reads frontend environment variables and creates the client.
@@ -144,7 +144,7 @@ Click anywhere on a card, or focus its title button and press Enter/Space, to op
 
 The active collection now uses original CSS decorative covers rather than remote cover images. Each database ID gets a stable colour/frame/motif variation, with portrait proportions, three-line titles, prices below the cover, and a separate heart button. The same book has the same appearance in every section. Full titles remain available in the keyboard-accessible details dialog. The homepage's celestial illustration is unchanged.
 
-The Reading Room independently selects four real books (IDs 3, 4, 7, and 16) from Supabase. It is a small editorial display, not a genre, rating, popularity ranking, or personalised recommendation. Its selection does not change when collection filters change. On mobile, this compact row scrolls horizontally within its container.
+The Reading Room independently selects the first four real books ordered by ID from Supabase. It is a small editorial display, not a genre, rating, popularity ranking, or personalised recommendation. Its selection does not change when collection filters change. On mobile, this compact row scrolls horizontally within its container.
 
 My Bookshelf saves title, ID, and the displayed GBP price in browser `localStorage`, under `between-the-pages.bookshelf.v1`. Hearts toggle saved books in every section. The saved shelf persists on refresh/reopening at the same site address and browser profile. It is local to this browser, with no accounts or database writes; localhost and 127.0.0.1 are different site addresses. Prices on the saved shelf are snapshots of the prices when saved. Clearing browser site data removes the shelf. If browser storage is unavailable, the interface explains that changes may last only for the current visit.
 

@@ -1,9 +1,31 @@
 # Book scraper
 
+![Book Finder demonstration](book-finder-demo.png)
+
 A beginner Python scraper for [Books to Scrape](https://books.toscrape.com/),
 which provides 1,000 practice books across 50 pages. Prices are fictional GBP.
 It collects full titles and prices, saves new books to Supabase, and reads them
 back to verify the saved values.
+
+The `book finder` folder contains the React interface for searching, filtering, sorting, paging through, and locally saving books from the same database.
+
+## Purpose
+
+This project covers the complete data path required by the assignment: collect book data from Books to Scrape, persist it in Supabase, and present it through a browser interface.
+
+## Data collection
+
+`scraper.py` downloads up to 50 catalogue pages from [Books to Scrape](https://books.toscrape.com/). Beautiful Soup extracts each full title and GBP price. The scraper expects 20 valid cards per page and stops clearly if the site structure changes.
+
+## Data persistence
+
+The Python scraper inserts new title-and-price pairs into `public.books` in Supabase and reads them back for verification. It does not update or delete existing rows. The React interface uses a read-only public key and SELECT-only policy. A user's saved bookshelf is separate and stays in that browser's `localStorage`.
+
+For a new Supabase project, run [`schema.sql`](schema.sql) once in the SQL Editor. Existing projects should be inspected before applying schema or policy changes.
+
+## User interaction
+
+Run the scraper from the project root. Run the React interface from `book finder`, then search titles, set inclusive price limits, change sorting, browse pages, open details, and use the heart control to keep a local bookshelf.
 
 ## Setup on macOS
 
@@ -82,6 +104,18 @@ python scraper.py --pages 2 --preview
 
 Open **Supabase → Table Editor → books** to see the saved records. Your total
 row count also includes manually entered books and any connection-test rows.
+
+## Learning and challenge
+
+The hardest part for me was getting started and setting up Python, Supabase, environment files, and the React project so that each piece connected correctly. Understanding APIs also took time: this project helped me see the difference between scraping HTML, writing through Supabase's API, and reading safely from a browser with a public key. The design part was the most enjoyable. I tried several visual directions and interactions before settling on the book-themed collection, details dialog, Reading Room, and bookshelf.
+
+## Limitations and assistance
+
+The scraper assumes the current Books to Scrape page structure and processes one run at a time. Duplicate prevention is application-level, so simultaneous writers would need a database uniqueness rule for a strict guarantee. The interface requires internet access and a configured Supabase project. The bookshelf belongs to one browser and stores price snapshots. Actual third-party cover images remain disabled because permission to display or hotlink them was not established.
+
+I used AI coding assistance for setup explanations, debugging, design exploration, code review, tests, and the publication audit. I reviewed the changes and can explain the scraping, database, filtering, pagination, and local-storage logic. I also consulted official Supabase documentation and the Books to Scrape practice site.
+
+See [AUDIT.md](AUDIT.md) for the publication review and follow-up check.
 
 ## How it works
 
