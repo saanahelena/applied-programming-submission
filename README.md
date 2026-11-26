@@ -2,6 +2,24 @@
 
 A cozy ocean new-tab Chrome extension with two independently swimming photorealistic orcas, Google search, a clock, a to-do list, draggable sticky notes, and an optional Spotify embed.
 
+![Blue Hours demonstration](demo.png)
+
+## Purpose
+
+Blue Hours is my version of a Momentum-style browser extension. It replaces Chrome's new-tab page with a calmer place to search, plan small tasks, keep notes, play optional music or ocean sounds, and run a focus timer that grows a local coral collection.
+
+## Data collection
+
+The extension does not collect analytics or personal data. The clock and date come from the device. Google receives a query only when the user submits the search form. Spotify and TikTok are contacted only when the user chooses their optional players.
+
+## Data persistence
+
+Tasks, notes, focus sessions and coral rewards, motion and sound preferences, and the saved Spotify link use browser `localStorage`. This keeps the project simple and private, but the data belongs to one browser profile and can be erased with site data.
+
+## User interaction
+
+Users can search Google, add and complete tasks, move sticky notes, pause the ocean animation, choose a focus duration and coral colour, play generated waves, and optionally load media from Spotify or TikTok. Keyboard labels and reduced-motion support are included.
+
 ## Install
 
 1. On this GitHub page, choose **Code → Download ZIP** and unzip the downloaded file (or clone the repository).
@@ -40,3 +58,15 @@ The timer is based on elapsed wall-clock time, persists locally, and coordinates
 Gentle waves uses locally synthesized filtered noise with slow wave swells. Press Play to start and use the volume slider. No autoplay or remote sound downloads. Audio lasts only while its tab remains open; starting waves in more than one tab can layer playback. This is an original generated surf sound, not a TikTok recording. The exact sound reference is WaterCore’s TikTok original sound (video 7267630222495730950). Your ocean sound loads that post via TikTok’s official looping iframe player on request. Press play in the player; its own controls handle volume. Close player stops playback and unloads TikTok. Requires internet and TikTok availability; Open original on TikTok is a fallback. No TikTok recording is copied into the extension.
 
 Validation: `node --test tests/*.cjs` covers timing after background/restart, pause/resume, cancellation, exactly-once rewards, UI state, and audio controls with a simulated audio context. Reef layout checked visually in Chrome. Real audio playback has not yet been listened to.
+
+## Learning and challenge
+
+The hardest part for me was getting started and setting up the extension structure so Chrome could load it correctly. I also needed time to understand what an API or external embed does and what data leaves the extension. The design work was the most enjoyable part: I tried several layouts, colours, interactions, and ocean details before choosing this version. Building the focus timer also taught me that browser tabs can pause or restart, so a timer has to use real elapsed time instead of only counting intervals.
+
+## Limitations and assistance
+
+The project has no account or cloud sync. Local data can disappear when the extension is removed or browser storage is cleared. Google search, Spotify, and TikTok need internet access, and the media services control their own playback and availability. The reef shows the latest 60 corals even though totals include every completed session. There are no background notifications or website blocking.
+
+I used AI coding assistance to help plan the interface, explain Chrome extension concepts, review the code, suggest tests, and identify publication issues. I reviewed the changes and can explain the storage, timer, and UI logic. External documentation and official embeds were used for Chrome, Spotify, and TikTok behavior; no copied third-party application code is included.
+
+See [AUDIT.md](AUDIT.md) for the publication review and follow-up check.

@@ -3,8 +3,12 @@ const $ = id => document.getElementById(id);
 const prefix = 'blue-hours:';
 function read(key, fallback) { try { return JSON.parse(localStorage.getItem(prefix + key)) ?? fallback; } catch { return fallback; } }
 function save(key, value) { try { localStorage.setItem(prefix + key, JSON.stringify(value)); $('save-error').hidden = true; } catch { $('save-error').textContent = 'Your browser could not save this change. Please keep this tab open and free some storage.'; $('save-error').hidden = false; } }
-let tasks = read('tasks', []); if (!Array.isArray(tasks)) tasks = [];
-let notes = read('notes', []); if (!Array.isArray(notes)) notes = [];
+function readItems(key) {
+ const items = read(key, []);
+ return Array.isArray(items) ? items.filter(item => item && typeof item === 'object' && typeof item.id === 'string' && typeof item.text === 'string') : [];
+}
+let tasks = readItems('tasks');
+let notes = readItems('notes').slice(0, 8);
 let paused = read('paused', false);
 function tick() { const now = new Date(); $('clock').textContent = now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',hour12:false}); $('date').textContent = now.toLocaleDateString('en', {weekday:'long',month:'long',day:'numeric'}); }
 tick(); setInterval(tick, 1000);
@@ -55,4 +59,4 @@ function renderSpotify(value) {
 $('spotify-form').onsubmit = e => { e.preventDefault(); const url = spotifyURL($('spotify-input').value.trim()); if (!url) { $('spotify-message').textContent = 'Please use a full open.spotify.com playlist, album or song link.'; return; } save('spotify',url); renderSpotify(url); };
 $('spotify-remove').onclick = () => { save('spotify',''); renderSpotify(''); $('spotify-message').textContent = 'Paste a link from Spotify → Share → Copy link.'; };
 renderSpotify(read('spotify',''));
-window.addEventListener('storage', e => { if(e.key === prefix+'tasks') {tasks = read('tasks',[]);renderTasks();} if(e.key === prefix+'notes' && !document.activeElement.closest('.note')) {notes = read('notes',[]);renderNotes();} if(e.key === prefix+'spotify') renderSpotify(read('spotify','')); if(e.key === prefix+'paused'){paused=read('paused',false);motion();} });
+window.addEventListener('storage', e => { if(e.key === prefix+'tasks') {tasks = readItems('tasks');renderTasks();} if(e.key === prefix+'notes' && !document.activeElement.closest('.note')) {notes = readItems('notes').slice(0, 8);renderNotes();} if(e.key === prefix+'spotify') renderSpotify(read('spotify','')); if(e.key === prefix+'paused'){paused=read('paused',false);motion();} });
