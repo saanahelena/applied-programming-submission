@@ -2,3 +2,7 @@
 .env
 .env.*
 node_modules/
+
+.openai/
+*.log
+# dist/ is the hand-written source and must stay tracked.
