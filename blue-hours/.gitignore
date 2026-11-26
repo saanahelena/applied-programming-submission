@@ -1,0 +1,9 @@
+# Local settings and private data
+.env
+.env.*
+!.env.example
+.DS_Store
+node_modules/
+coverage/
+*.log
+.openai/
